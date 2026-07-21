@@ -1,0 +1,30 @@
+// 全局 SCSS 设计令牌
+// 仅定义变量/mixin/function（无 CSS 输出），通过 vite additionalData 注入到每个 <style lang="scss">
+
+// 布局尺寸
+$sidebar-width: 220px;
+$sidebar-collapsed-width: 64px;
+$header-height: 56px;
+$content-padding: 16px;
+
+// 复用 Element Plus 主题（与 UnoCSS theme.colors 保持同一来源）
+$color-primary: var(--el-color-primary);
+$color-success: var(--el-color-success);
+$color-warning: var(--el-color-warning);
+$color-danger: var(--el-color-danger);
+$color-info: var(--el-color-info);
+$color-text-primary: var(--el-text-color-primary);
+$color-text-regular: var(--el-text-color-regular);
+$color-text-secondary: var(--el-text-color-secondary);
+$color-text-placeholder: var(--el-text-color-placeholder);
+$color-border: var(--el-border-color);
+$color-border-light: var(--el-border-color-lighter);
+$bg-page: var(--el-bg-color-page);
+$bg-base: var(--el-bg-color);
+$radius-base: var(--el-border-radius-base);
+
+// 断点（与 Element Plus 响应式一致）
+$screen-sm: 768px;
+$screen-md: 992px;
+$screen-lg: 1200px;
+$screen-xl: 1920px;

@@ -1,0 +1,20 @@
+{
+  "extends": [
+    "stylelint-config-standard",
+    "stylelint-config-standard-scss",
+    "stylelint-config-recommended-vue"
+  ],
+  "rules": {
+    "selector-class-pattern": null,
+    "scss/dollar-variable-pattern": null,
+    "keyframes-name-pattern": null,
+    "custom-property-pattern": null,
+    "no-descending-specificity": null,
+    "declaration-no-important": null,
+    "property-no-vendor-prefix": null,
+    "value-no-vendor-prefix": null,
+    "scss/at-rule-no-unknown": null,
+    "scss/comment-no-empty": null,
+    "scss/double-slash-comment-empty-line-before": null
+  }
+}

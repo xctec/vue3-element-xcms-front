@@ -1,0 +1,39 @@
+// 全局 SCSS mixins（无 CSS 输出）
+@use 'sass:math';
+
+/// 单行/多行文本省略
+@mixin ellipsis($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: $lines;
+    overflow: hidden;
+  }
+}
+
+/// 美化滚动条
+@mixin scrollbar($size: 6px) {
+  &::-webkit-scrollbar {
+    width: $size;
+    height: $size;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--el-border-color-darker);
+    border-radius: $size;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/// 绝对定位铺满父容器
+@mixin absolute-fill {
+  position: absolute;
+  inset: 0;
+}

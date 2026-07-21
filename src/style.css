@@ -1,0 +1,109 @@
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--surface-2);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizelegibility;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 滚动条美化（跟随令牌） */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+* {
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* 数字等宽：表格 / 带 .num 的数值列对齐 */
+.el-table .cell,
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+.el-table th.el-table__cell {
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.el-table__row.current-row > td.el-table__cell,
+.el-table .el-table__row--striped > td.el-table__cell {
+  background: var(--surface);
+}
+
+.el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell {
+  background: color-mix(in srgb, var(--brand-500) 6%, transparent);
+}
+
+html.dark .el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell {
+  background: color-mix(in srgb, var(--brand-500) 14%, transparent);
+}
+
+.page-container {
+  padding: 16px;
+}
+
+/* 主题切换时的平滑过渡 */
+body,
+.layout-aside,
+.layout-header,
+.layout-main,
+.el-card,
+.el-menu,
+.el-table,
+.el-dialog {
+  transition:
+    background-color var(--motion-normal) var(--ease-standard),
+    border-color var(--motion-normal) var(--ease-standard),
+    color var(--motion-normal) var(--ease-standard);
+}
+
+/* ===== 暗黑模式：登录页适配（其余布局已由令牌驱动） ===== */
+html.dark .login-wrap {
+  background: linear-gradient(135deg, #0f1a26 0%, #1a2c3d 100%);
+}
+
+html.dark .login-title {
+  color: var(--el-text-color-primary);
+}
+
+html.dark .mod-name {
+  color: var(--el-text-color-primary);
+}

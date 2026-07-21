@@ -1,0 +1,266 @@
+/* =====================================================================
+ * XCMS 设计规约 · 设计令牌 (Design Tokens)
+ * 驱动：颜色 / 字体 / 间距 / 圆角 / 阴影 / 动效
+ * 同时覆写 Element Plus 变量，使全站（含 EP 组件）与设计规约一致。
+ * 取值范围：:root(亮) / html.dark(暗) / [data-brand=*](品牌色)
+ * 注意：暗色必须使用 html.dark 选择器以覆盖 element-plus 的同等特异性。
+ * ===================================================================== */
+
+:root {
+  /* ── 字体 ── */
+  --font-sans:
+    'Inter', -apple-system, blinkmacsystemfont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', 'Roboto Mono', monospace;
+  --el-font-family: var(--font-sans);
+
+  /* ── 间距 (4px 基准) ── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ── 圆角 ── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+  --el-border-radius-base: 8px;
+  --el-border-radius-small: 6px;
+  --el-border-radius-round: 9999px;
+
+  /* ── 动效 ── */
+  --motion-fast: 120ms;
+  --motion-normal: 200ms;
+  --motion-slow: 300ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
+
+  /* ── 中性（Slate 色阶，亮色） ── */
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  --slate-950: #020617;
+
+  /* ── 语义中性（亮） ── */
+  --background: #fff;
+  --surface: #fff;
+  --surface-2: #f8fafc; /* 侧边栏 / 表头 / 次级容器 */
+  --surface-3: #f1f5f9; /* 悬停 / 选中浅底 */
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
+  --text-inverse: #f8fafc;
+
+  /* ── 默认品牌（indigo，data-brand 缺省回退） ── */
+  --brand-50: #eef2ff;
+  --brand-100: #e0e7ff;
+  --brand-200: #c7d2fe;
+  --brand-300: #a5b4fc;
+  --brand-400: #818cf8;
+  --brand-500: #6366f1;
+  --brand-600: #4f46e5;
+  --brand-700: #4338ca;
+  --brand-800: #3730a3;
+  --brand-900: #312e81;
+
+  /* ── 语义状态色（与设计规约一致） ── */
+  --success-50: #ecfdf5;
+  --success-500: #059669;
+  --success-600: #047857;
+  --success-700: #065f46;
+  --warning-50: #fffbeb;
+  --warning-500: #d97706;
+  --warning-600: #b45309;
+  --warning-700: #92400e;
+  --danger-50: #fef2f2;
+  --danger-500: #dc2626;
+  --danger-600: #b91c1c;
+  --danger-700: #991b1b;
+  --info-50: #eff6ff;
+  --info-500: #2563eb;
+  --info-600: #1d4ed8;
+  --info-700: #1e40af;
+
+  /* ── Element Plus 中性覆写（亮） ── */
+  --el-bg-color: #fff;
+  --el-bg-color-page: #f8fafc;
+  --el-bg-color-overlay: #fff;
+  --el-text-color-primary: #0f172a;
+  --el-text-color-regular: #475569;
+  --el-text-color-secondary: #64748b;
+  --el-text-color-placeholder: #94a3b8;
+  --el-text-color-disabled: #94a3b8;
+  --el-border-color: #e2e8f0;
+  --el-border-color-light: #e2e8f0;
+  --el-border-color-lighter: #f1f5f9;
+  --el-border-color-extra-light: #f8fafc;
+  --el-fill-color: #f1f5f9;
+  --el-fill-color-light: #f8fafc;
+  --el-fill-color-lighter: #f8fafc;
+  --el-fill-color-blank: #fff;
+  --el-mask-color: rgb(15 23 42 / 45%);
+
+  /* ── Element Plus 语义色覆写 ── */
+  --el-color-success: #059669;
+  --el-color-success-light-3: #10b981;
+  --el-color-success-light-5: #34d399;
+  --el-color-success-light-7: #6ee7b7;
+  --el-color-success-light-8: #a7f3d0;
+  --el-color-success-light-9: #ecfdf5;
+  --el-color-success-dark-2: #047857;
+  --el-color-warning: #d97706;
+  --el-color-warning-light-3: #f59e0b;
+  --el-color-warning-light-5: #fbbf24;
+  --el-color-warning-light-7: #fcd34d;
+  --el-color-warning-light-8: #fde68a;
+  --el-color-warning-light-9: #fffbeb;
+  --el-color-warning-dark-2: #b45309;
+  --el-color-danger: #dc2626;
+  --el-color-danger-light-3: #ef4444;
+  --el-color-danger-light-5: #f87171;
+  --el-color-danger-light-7: #fca5a5;
+  --el-color-danger-light-8: #fecaca;
+  --el-color-danger-light-9: #fef2f2;
+  --el-color-danger-dark-2: #b91c1c;
+  --el-color-error: #dc2626;
+  --el-color-error-light-3: #ef4444;
+  --el-color-error-light-5: #f87171;
+  --el-color-error-light-7: #fca5a5;
+  --el-color-error-light-8: #fecaca;
+  --el-color-error-light-9: #fef2f2;
+  --el-color-error-dark-2: #b91c1c;
+  --el-color-info: #2563eb;
+  --el-color-info-light-3: #3b82f6;
+  --el-color-info-light-5: #60a5fa;
+  --el-color-info-light-7: #93c5fd;
+  --el-color-info-light-8: #bfdbfe;
+  --el-color-info-light-9: #eff6ff;
+  --el-color-info-dark-2: #1d4ed8;
+}
+
+/* ── 暗色（必须与 element-plus html.dark 同特异性） ── */
+html.dark {
+  --background: #0b0f1a;
+  --surface: #111827;
+  --surface-2: #1e293b; /* 侧边栏 / 表头 */
+  --surface-3: #334155; /* 悬停 / 选中浅底 */
+  --border: #1e293b;
+  --border-strong: #334155;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+  --text-inverse: #0f172a;
+  --el-bg-color: #111827;
+  --el-bg-color-page: #0b0f1a;
+  --el-bg-color-overlay: #111827;
+  --el-text-color-primary: #f1f5f9;
+  --el-text-color-regular: #94a3b8;
+  --el-text-color-secondary: #64748b;
+  --el-text-color-placeholder: #64748b;
+  --el-text-color-disabled: #475569;
+  --el-border-color: #1e293b;
+  --el-border-color-light: #1e293b;
+  --el-border-color-lighter: #334155;
+  --el-border-color-extra-light: #334155;
+  --el-fill-color: #1e293b;
+  --el-fill-color-light: #334155;
+  --el-fill-color-lighter: #334155;
+  --el-fill-color-blank: #111827;
+  --el-mask-color: rgb(2 6 23 / 60%);
+}
+
+/* ───────────────────────── 品牌色预设 ─────────────────────────
+ * 每个预设覆写 --brand-50..900，并映射到 Element Plus 主色相关变量。
+ * 主色：500 = 主色 / 400 = 悬停 / 600 = 激活 / 50..200 = 浅底。
+ */
+[data-brand='indigo'] {
+  --brand-50: #eef2ff;
+  --brand-100: #e0e7ff;
+  --brand-200: #c7d2fe;
+  --brand-300: #a5b4fc;
+  --brand-400: #818cf8;
+  --brand-500: #6366f1;
+  --brand-600: #4f46e5;
+  --brand-700: #4338ca;
+  --brand-800: #3730a3;
+  --brand-900: #312e81;
+}
+
+[data-brand='blue'] {
+  --brand-50: #eff6ff;
+  --brand-100: #dbeafe;
+  --brand-200: #bfdbfe;
+  --brand-300: #93c5fd;
+  --brand-400: #60a5fa;
+  --brand-500: #3b82f6;
+  --brand-600: #2563eb;
+  --brand-700: #1d4ed8;
+  --brand-800: #1e40af;
+  --brand-900: #1e3a8a;
+}
+
+[data-brand='emerald'] {
+  --brand-50: #ecfdf5;
+  --brand-100: #d1fae5;
+  --brand-200: #a7f3d0;
+  --brand-300: #6ee7b7;
+  --brand-400: #34d399;
+  --brand-500: #10b981;
+  --brand-600: #059669;
+  --brand-700: #047857;
+  --brand-800: #065f46;
+  --brand-900: #064e3b;
+}
+
+[data-brand='violet'] {
+  --brand-50: #f5f3ff;
+  --brand-100: #ede9fe;
+  --brand-200: #ddd6fe;
+  --brand-300: #c4b5fd;
+  --brand-400: #a78bfa;
+  --brand-500: #8b5cf6;
+  --brand-600: #7c3aed;
+  --brand-700: #6d28d9;
+  --brand-800: #5b21b6;
+  --brand-900: #4c1d95;
+}
+
+[data-brand='orange'] {
+  --brand-50: #fff7ed;
+  --brand-100: #ffedd5;
+  --brand-200: #fed7aa;
+  --brand-300: #fdba74;
+  --brand-400: #fb923c;
+  --brand-500: #f97316;
+  --brand-600: #ea580c;
+  --brand-700: #c2410c;
+  --brand-800: #9a3412;
+  --brand-900: #7c2d12;
+}
+
+/* 品牌色 → Element Plus 主色（所有模式生效，加载晚于 EP 故优先） */
+[data-brand] {
+  --el-color-primary: var(--brand-500);
+  --el-color-primary-light-3: var(--brand-400);
+  --el-color-primary-light-5: var(--brand-300);
+  --el-color-primary-light-7: var(--brand-200);
+  --el-color-primary-light-8: var(--brand-100);
+  --el-color-primary-light-9: var(--brand-50);
+  --el-color-primary-dark-2: var(--brand-600);
+}
